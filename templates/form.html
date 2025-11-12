@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heart Disease Prediction Form</title>
+    <style>
+        body {
+            background-image: url("{{ url_for('static', filename='heart.jpeg') }}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            font-family: Arial, sans-serif;
+            color: #fff;
+            text-align: center;
+        }
+        .form-container {
+            background-color: rgba(0, 0, 0, 0.6);
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 400px;
+        }
+        label, input {
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        input[type="submit"] {
+            background-color: #00aaff;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #0088cc;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Heart Disease Prediction</h2>
+        <form action="/predict" method="POST">
+            {% for field in fields %}
+                <label>{{ field.label }}</label>
+                <input type="text" name="{{ field.name }}" required>
+            {% endfor %}
+            <input type="submit" value="Predict">
+        </form>
+    </div>
+</body>
+</html>
